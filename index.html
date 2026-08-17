@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Production by Swastik Studios™</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,400&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-chocolate: #1a0f0a;
+            --cream: #fdf5e6;
+            --accent-pink: #ffafbd;
+            --gold: #d4af37;
+            --text-dark: #2c1e1a;
+            --transition-speed: 0.8s;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-chocolate);
+            color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        /* Utils */
+        .hidden { display: none !important; }
+        .section {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            position: absolute;
+            top: 0; left: 0;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease-in-out;
+            pointer-events: none;
+        }
+        .section.active {
+            opacity: 1;
+            pointer-events: all;
+            position: relative;
+        }
+
+        /* 1. Cinematic Opening */
+        #opening { background: black; }
+        .cine-text { font-size: 1rem; letter-spacing: 5px; color: #888; opacity: 0; transform: translateY(20px); }
+        .cine-title { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--cream); margin: 20px 0; }
+        .reveal-btn {
+            background: none; border: 1px solid var(--cream); color: var(--cream);
+            padding: 15px 30px; font-size: 1rem; cursor: pointer; margin-top: 30px;
+            transition: 0.3s; letter-spacing: 2px;
+            box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        }
+        .reveal-btn:hover { background: var(--cream); color: black; box-shadow: 0 0 30px var(--cream); }
+
+        /* 2. Chocolate Delivery */
+        #chocolate-delivery { background: radial-gradient(circle, #3d251e, #1a0f0a); }
+        .box-container {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;
+            max-width: 400px; margin-top: 30px; background: #2c1e1a; padding: 25px;
+            border-radius: 10px; border: 3px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .choco {
+            width: 60px; height: 60px; background: #4e342e; border-radius: 8px;
+            cursor: pointer; position: relative; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+        }
+        .choco:hover { transform: scale(1.1) rotate(5deg); }
+        .choco-note {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+            background: white; color: #2c1e1a; padding: 30px; border-radius: 2px;
+            font-family: 'Dancing Script', cursive; font-size: 1.8rem; z-index: 100;
+            transition: 0.4s; box-shadow: 0 0 100px rgba(0,0,0,0.8); width: 80%; max-width: 300px;
+        }
+        .choco-note.active { transform: translate(-50%, -50%) scale(1); }
+
+        /* 3. Period Comfort */
+        #comfort-kit-sec { background: #fff0f3; color: #c9184a; }
+        .comfort-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 30px; }
+        .comfort-item {
+            background: white; padding: 20px; border-radius: 50px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); font-weight: 700; cursor: default;
+        }
+
+        /* 4. Joke Cinema */
+        #joke-cinema { background: #111; }
+        .cinema-header { font-size: 0.8rem; letter-spacing: 4px; color: #ff4d4d; }
+        .joke-card { min-height: 200px; display: flex; align-items: center; justify-content: center; padding: 40px; }
+        .joke-text { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; line-height: 1.4; }
+        .joke-progress { position: absolute; bottom: 50px; font-size: 0.8rem; opacity: 0.5; }
+
+        /* 5. Compliment Letter */
+        #compliments { background: #fdf5e6; color: #5d4037; font-family: 'Dancing Script', cursive; }
+        .compliment-text { font-size: 2.2rem; max-width: 600px; line-height: 1.5; }
+
+        /* 6. Bollywood Mode */
+        .bollywood-mode {
+            background: #b71c1c !important;
+            animation: grain 0.2s infinite;
+        }
+        @keyframes grain {
+            0%, 100% { background: #b71c1c; }
+            50% { background: #a51a1a; }
+        }
+        .film-strip {
+            position: absolute; left: 0; width: 100%; height: 50px;
+            background: repeating-linear-gradient(90deg, #000, #000 40px, transparent 40px, transparent 60px);
+            opacity: 0.2;
+        }
+        .top-strip { top: 0; } .bottom-strip { bottom: 0; }
+
+        /* 7. Emotional Letter */
+        #emotional-letter { 
+            background: #f4ece1; color: #333; 
+            padding: 60px 20px; text-align: left; overflow-y: auto; display: block;
+        }
+        .letter-content { max-width: 600px; margin: 0 auto; font-family: 'Montserrat', sans-serif; line-height: 1.8; }
+        .letter-content h2 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 20px; text-align: center; }
+        .quote-block { font-size: 1.5rem; font-weight: 700; margin: 30px 0; color: #b71c1c; text-align: center; border-left: 4px solid #b71c1c; padding: 10px; }
+
+        /* Buttons */
+        .btn {
+            background: var(--text-dark); color: white; border: none;
+            padding: 15px 25px; font-family: 'Space Grotesk'; font-weight: 700;
+            cursor: pointer; border-radius: 5px; margin-top: 20px;
+        }
+        .btn-pink { background: #ff4d6d; color: white; }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .bounce { animation: bounce 2s infinite; }
+
+        /* Particles */
+        #particles-js { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        
+        @media (max-width: 600px) {
+            .cine-title { font-size: 2.2rem; }
+            .joke-text { font-size: 1.3rem; }
+            .compliment-text { font-size: 1.5rem; }
+            .letter-content { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particles-js"></canvas>
+
+    <!-- 1. CINEMATIC OPENING -->
+    <section id="opening" class="section active">
+        <p class="cine-text" id="cine-1">DIRECTED BY SWASTIK</p>
+        <p class="cine-text" id="cine-2">PRODUCED BY ABSOLUTELY NO ONE</p>
+        <p class="cine-text" id="cine-3">STARRING...</p>
+        <h1 class="cine-title hidden" id="main-star">NISHA JI 😭❤️</h1>
+        <p class="cine-text hidden" id="cine-4">“The girl who somehow became the main character of this entire website.”</p>
+        <button class="reveal-btn hidden" id="enter-btn">ENTER THE MADNESS →</button>
+    </section>
+
+    <!-- 2. CHOCOLATE DELIVERY -->
+    <section id="chocolate-delivery" class="section">
+        <h2 style="font-family: 'Playfair Display'; font-size: 2rem;">FIRST THINGS FIRST.</h2>
+        <p style="margin-top: 10px; opacity: 0.8;">I brought you chocolates because apparently emotional support requires snacks.</p>
+        
+        <div class="box-container" id="box1">
+            <div class="choco" onclick="openNote(0)">🍫</div>
+            <div class="choco" onclick="openNote(1)">🍫</div>
+            <div class="choco" onclick="openNote(2)">🍫</div>
+            <div class="choco" onclick="openNote(3)">🍫</div>
+            <div class="choco" onclick="openNote(4)">🍫</div>
+            <div class="choco" onclick="openNote(5)">🍫</div>
+        </div>
+
+        <button class="btn" onclick="nextSection()">OKAY, I'M FULL →</button>
+        <div class="choco-note" id="note-modal" onclick="closeNote()"></div>
+    </section>
+
+    <!-- 3. PERIOD COMFORT -->
+    <section id="comfort-kit-sec" class="section">
+        <h1 style="font-family: 'Space Grotesk'; font-size: 1.5rem;">THE MONTHLY BOSS BATTLE HAS ARRIVED 😭</h1>
+        <p>Okay twin… first things first, please take care of yourself.</p>
+        <div class="comfort-grid">
+            <div class="comfort-item">🍫 CHOCOLATE</div>
+            <div class="comfort-item">🫂 COMFORT</div>
+            <div class="comfort-item">🎧 MUSIC</div>
+            <div class="comfort-item">🛌 REST</div>
+            <div class="comfort-item">💧 WATER</div>
+            <div class="comfort-item">😂 SWASTIK'S NONSENSE</div>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.8rem; max-width: 300px;">“clinically unqualified but emotionally committed.”</p>
+        <button class="btn btn-pink" onclick="nextSection()">ACTIVATING NONSENSE MODE →</button>
+    </section>
+
+    <!-- 4. JOKE CINEMA -->
+    <section id="joke-cinema" class="section">
+        <p class="cinema-header">JOKE CINEMA</p>
+        <div class="joke-card">
+            <p id="joke-content" class="joke-text"></p>
+        </div>
+        <div class="joke-progress" id="joke-num">01 / 18</div>
+        <button class="reveal-btn" onclick="nextJoke()">NEXT NONSENSE →</button>
+    </section>
+
+    <!-- 5. COMPLIMENT INTERMISSION -->
+    <section id="compliments" class="section">
+        <h2>OKAY... COMPLIMENT BREAK 😭</h2>
+        <div class="joke-card">
+            <p id="compliment-content" class="compliment-text"></p>
+        </div>
+        <button class="btn" id="comp-btn" onclick="showNextCompliment()">KEEP GOING →</button>
+    </section>
+
+    <!-- 6. BOLLYWOOD MODE -->
+    <section id="bollywood" class="section bollywood-mode">
+        <div class="film-strip top-strip"></div>
+        <h2 style="font-family: 'Playfair Display'; font-size: 2.5rem; font-style: italic;">“Kabhi kabhi zindagi mein ek Nisha Ji aa jaati hai…”</h2>
+        <p style="margin-top: 20px; font-size: 1.2rem;">“…aur phir banda unnecessarily website bana deta hai.”</p>
+        <h1 style="font-size: 5rem; margin: 40px 0;">INTERVAL 🍿</h1>
+        <button class="reveal-btn" onclick="nextSection()">CONTINUE THE ABSOLUTE NONSENSE →</button>
+        <div class="film-strip bottom-strip"></div>
+    </section>
+
+    <!-- 7. EMOTIONAL LETTER -->
+    <section id="emotional-letter" class="section">
+        <div class="letter-content">
+            <h2>Okay Nisha Ji… jokes aside. 😭</h2>
+            <p>Nishaaa jiiii 😭😭😭</p>
+            <p>okay okay enough stupid jokes for a second 😭</p>
+            <p>I knowww you’re worried about the operation and honestlyyy I just want you to know one thinggg—</p>
+            <div class="quote-block">you don’t have to carry that thought around aloneee. 🫂</div>
+            <p>I know you’re still smiling and being your normal Nisha Ji self 😭 but even thennn, I know there’s probably that tiny little thought somewhere in your head going ‘ugh what about the operationnn’ 😭</p>
+            <p>and honestlyyy I wish I could just reach into your brain and delete that one thought for you 💀</p>
+            <p>BUTTTT before all thattt—</p>
+            <div class="quote-block">UJJAIIIINNN 😭😭😭</div>
+            <p>I really really hope you get your trippp. I knowww you want to go before the operation, so if your doctors say travelling is safe for you, then pleaseee go enjoy it properlyyy.</p>
+            <p>Go there, enjoy the whole atmosphere, pray, eat, take pictures, make memories, annoy everyone around you 😭😭 and come back with the biggest smile everrr.</p>
+            <p>And Nisha ji… I genuinely want you to know how much I care about youuu.</p>
+            <p>Not in some dramatic ‘omg I’ll save you from everything’ movie dialogue way 💀 justtt in the simple way of—</p>
+            <div class="quote-block">I want you to be okay. I want you to be happy.</div>
+            <p>You can literally just exist as <strong>Nisha Ji being Nisha Ji</strong> and somehow I’ll still be sitting here like: ‘yeahhh, that’s my favourite person to annoy.’ 😭❤️</p>
+            <p>So don’t think about the whole future at onceee. For nowww— Ujjain first if it’s medically safe. Then whatever treatment your doctors recommend.</p>
+            <p>And me? I’m staying in my completely unofficial position of <strong>Nisha Ji’s personal idiot, professional hype-man and emergency nonsense supplier.</strong> 🫡😭</p>
+            <br>
+            <center><button class="btn" onclick="nextSection()">OKAY, ENOUGH EMOTIONS →</button></center>
+        </div>
+    </section>
+
+    <!-- 8. FINAL JOKES & FINALE -->
+    <section id="finale" class="section">
+        <h1 id="finale-title" class="cine-title">THE END?</h1>
+        <p id="finale-subtitle" class="joke-text"></p>
+        <div id="final-buttons" class="hidden">
+            <button class="reveal-btn" onclick="location.reload()">REPLAY THE NONSENSE ↻</button>
+            <button class="reveal-btn" onclick="openNote(6)">OPEN ONE LAST CHOCOLATE 🍫</button>
+        </div>
+        <p id="final-tag" style="margin-top: 40px; font-size: 0.7rem; opacity: 0.5;"></p>
+    </section>
+
+    <script>
+        const sections = ['opening', 'chocolate-delivery', 'comfort-kit-sec', 'joke-cinema', 'compliments', 'bollywood', 'emotional-letter', 'joke-cinema', 'finale'];
+        let currentSectionIndex = 0;
+
+        // Cinematic Opening Timeline
+        function runOpening() {
+            const t1 = document.getElementById('cine-1');
+            const t2 = document.getElementById('cine-2');
+            const t3 = document.getElementById('cine-3');
+            const star = document.getElementById('main-star');
+            const t4 = document.getElementById('cine-4');
+            const btn = document.getElementById('enter-btn');
+
+            setTimeout(() => { t1.style.opacity = 1; t1.style.transform = 'translateY(0)'; }, 1000);
+            setTimeout(() => { t1.style.opacity = 0; }, 3000);
+            setTimeout(() => { t2.style.opacity = 1; t2.style.transform = 'translateY(0)'; }, 4000);
+            setTimeout(() => { t2.style.opacity = 0; }, 6000);
+            setTimeout(() => { t3.style.opacity = 1; t3.style.transform = 'translateY(0)'; }, 7000);
+            setTimeout(() => { 
+                t3.style.opacity = 0;
+                star.classList.remove('hidden');
+                star.style.animation = 'bounce 2s infinite';
+            }, 9000);
+            setTimeout(() => { 
+                t4.classList.remove('hidden');
+                t4.style.opacity = 1;
+            }, 10500);
+            setTimeout(() => { 
+                btn.classList.remove('hidden');
+            }, 12000);
+        }
+
+        document.getElementById('enter-btn').addEventListener('click', nextSection);
+
+        function nextSection() {
+            const current = document.getElementById(sections[currentSectionIndex]);
+            current.classList.remove('active');
+            currentSectionIndex++;
+            const next = document.getElementById(sections[currentSectionIndex]);
+            next.classList.add('active');
+
+            if(sections[currentSectionIndex] === 'joke-cinema') {
+                renderJoke();
+            }
+            if(sections[currentSectionIndex] === 'compliments') {
+                showNextCompliment();
+            }
+            if(sections[currentSectionIndex] === 'finale') {
+                runFinale();
+            }
+        }
+
+        // Chocolate Logic
+        const chocoNotes = [
+            "Emergency chocolate. Open only when Swastik becomes annoying.",
+            "For bad moods.",
+            "For overthinking.",
+            "For when biology decides to be annoying.",
+            "For your next smile.",
+            "This one is probably mine. Sorry.",
+            "P.S. You survived the website. Unfortunately, you still have to deal with me. 😭❤️"
+        ];
+
+        function openNote(index) {
+            const modal = document.getElementById('note-modal');
+            modal.innerText = chocoNotes[index];
+            modal.classList.add('active');
+            createParticles();
+        }
+
+        function closeNote() {
+            document.getElementById('note-modal').classList.remove('active');
+        }
+
+        // Jokes Logic
+        const allJokes = [
+            "Hi twin\n\nI was going to make a period joke\n\nbut then I remembered\n\n**I VALUE MY LIFE.**\n\nHAHAHAHAHAHAHAHA\n\nplease take care of yourself, pretty girl.",
+            "Hi twin\n\nI searched: “how to make someone feel better”\n\nGoogle gave me: 17,400,000 results\n\nHAHAHAHAHAHAHAHA\n\nnone of them mentioned being annoyingly obsessed with making her laugh.",
+            "Hi twin\n\nI asked ChatGPT for the best way to cheer you up.\n\nIt wrote a 900-word answer.\n\nHAHAHAHAHAHAHAHA\n\nI closed it. I already know what you need: me being stupid in your DMs.",
+            "Hi twin\n\napparently chocolate is associated with feeling happier.\n\nHAHAHAHAHAHAHAHA\n\nso scientifically speaking… I’m basically trying to become your emotional chocolate.",
+            "Hi twin\n\nI was going to say: “feel better soon” but that sounds like you’re a hospital patient.\n\nHAHAHAHAHAHAHAHA\n\nyou’re not sick, you’re just dealing with a skill issue from biology.",
+            "Hi twin\n\nI conducted a highly professional investigation regarding what makes you smile.\n\nHAHAHAHAHAHAHAHA\n\nconclusion: me texting nonsense apparently has suspiciously high success rates.",
+            "Hi twin\n\nI asked physics why humans need comfort.\n\nIt said: “Emotional support is outside the syllabus.”\n\nHAHAHAHAHAHAHAHA\n\ngood thing I’m an UNSCHEDULED SUBJECT.",
+            "Hi twin\n\nthere are 206 bones in the human body.\n\nHAHAHAHAHAHAHAHA\n\nand somehow you still manage to make my entire skeleton nervous.",
+            // Part 2
+            "Hi twin\n\nI tried being mature and giving you some space.\n\nHAHAHAHAHAHAHAHA\n\nlasted approximately four business minutes. I regret nothing.",
+            "Hi twin\n\napparently the human brain can survive without romance.\n\nHAHAHAHAHAHAHAHA\n\nmine clearly didn’t get the updated software because you keep running in the background.",
+            "Hi twin\n\nI made a list of things that can improve your mood: sleep, food, music, rest.\n\nHAHAHAHAHAHAHAHA\n\nand one questionable option: me bothering you until you laugh.",
+            "Hi twin\n\nI was going to send something medically accurate.\n\nHAHAHAHAHAHAHAHA\n\nthen I remembered: I’m not your doctor. I’m just the idiot who wants you smiling.",
+            "Hi twin\n\napparently laughter reduces stress.\n\nHAHAHAHAHAHAHAHA\n\nexcellent. because I have absolutely no qualifications but an unlimited supply of nonsense.",
+            "Hi twin\n\nI asked probability what the chances are of you having a terrible day.\n\nIt said: “unfortunately, non-zero.”\n\nHAHAHAHAHAHAHAHA\n\nI said okay. Then I’ll just increase the probability of you smiling.",
+            "Hi twin\n\ndo you know why I keep checking on you?\n\nHAHAHAHAHAHAHAHA\n\nI could say: “because I’m nice” but we both know I’m just ridiculously attached to your happiness.",
+            "Hi twin\n\nI was going to make a really intelligent joke.\n\nHAHAHAHAHAHAHAHA\n\nthen you crossed my mind. brain immediately went offline.",
+            "Hi twin\n\nI have officially diagnosed your current condition.\n\nHAHAHAHAHAHAHAHA\n\nyou’re suffering from a severe shortage of me making you laugh.",
+            "Hi twin\n\nwhat’s the most attractive quality in a person?\n\nHAHAHAHAHAHAHAHA\n\nwrong answer. It's BEING NISHA JI."
+        ];
+
+        let currentJokeIndex = 0;
+        const jokeContent = document.getElementById('joke-content');
+        const jokeNum = document.getElementById('joke-num');
+
+        function renderJoke() {
+            const joke = allJokes[currentJokeIndex];
+            jokeContent.innerHTML = joke.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            jokeNum.innerText = `${String(currentJokeIndex + 1).padStart(2, '0')} / 18`;
+        }
+
+        function nextJoke() {
+            if (currentJokeIndex === 7 && currentSectionIndex === 3) {
+                currentJokeIndex++;
+                nextSection();
+                return;
+            }
+            if (currentJokeIndex === 17) {
+                nextSection();
+                return;
+            }
+            currentJokeIndex++;
+            renderJoke();
+            createParticles();
+        }
+
+        // Compliments Logic
+        const compliments = [
+            "You have this really cute way of making ordinary conversations memorable.",
+            "You somehow manage to be funny without even trying.",
+            "You have a softness about you that makes people care.",
+            "And honestly… your smile deserves its own government-funded research project.",
+            "Okay enough compliments before my dignity completely leaves the building."
+        ];
+        let compIndex = 0;
+        function showNextCompliment() {
+            if(compIndex >= compliments.length) {
+                nextSection();
+                return;
+            }
+            document.getElementById('compliment-content').innerText = compliments[compIndex];
+            compIndex++;
+        }
+
+        // Finale Logic
+        function runFinale() {
+            const sub = document.getElementById('finale-subtitle');
+            const tit = document.getElementById('finale-title');
+            
+            setTimeout(() => { tit.innerText = "nah."; }, 2000);
+            setTimeout(() => { tit.innerText = "I still have approximately 7,000 more stupid jokes. 😭"; tit.style.fontSize = "1.5rem"; }, 4000);
+            setTimeout(() => { 
+                tit.innerHTML = "TAKE CARE OF YOURSELF, NISHA JI. ❤️"; 
+                tit.style.fontSize = "2.5rem";
+                sub.innerHTML = "Rest when you need to.<br>Smile whenever you can.<br>Eat your chocolate.<br>Enjoy Ujjain if your doctors say it's safe.<br><br><strong>— SWASTIK</strong><br><small>your unofficial idiot 🫡❤️</small>";
+                document.getElementById('final-buttons').classList.remove('hidden');
+                document.getElementById('final-tag').innerText = "Made with chocolate, questionable humour, and an unreasonable amount of care.";
+            }, 7000);
+        }
+
+        // Particles Effect
+        const canvas = document.getElementById('particles-js');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 5 + 1;
+                this.speedX = Math.random() * 3 - 1.5;
+                this.speedY = Math.random() * 3 - 1.5;
+                this.color = `rgba(212, 175, 55, ${Math.random()})`;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.size > 0.2) this.size -= 0.01;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function createParticles() {
+            for (let i = 0; i < 20; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].size <= 0.2) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        runOpening();
+        animateParticles();
+    </script>
+</body>
+</html>
